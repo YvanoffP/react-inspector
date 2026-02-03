@@ -125,6 +125,15 @@
           <option value="fetch">Call with fetch</option>
         </select>
       </label>
+      <label style="margin-top: 15px;">
+        Path Mappings (for Docker/remote paths):
+        <textarea
+          id="path-mappings"
+          placeholder="/home/node/frontend|/Users/you/project"
+          style="width: 100%; height: 80px; padding: 7px; border: 1px solid #afafaf; border-radius: 4px; font-family: monospace; resize: vertical;"
+        ></textarea>
+        <small style="display: block; margin-top: 5px; color: #666;">Format: /container/path|/local/path (one per line)</small>
+      </label>
       <button class="primary" id="save" style="margin-top:1rem">Save</button>
       <div id="status"></div>
     </div>

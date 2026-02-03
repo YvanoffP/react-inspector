@@ -11,6 +11,7 @@ let inspecting = false;
 let openInEditorUrl = DEFAULT_OPEN_IN_EDITOR_URL;
 const mousePos = { x: 0, y: 0 };
 let openInEditorMethod = 'url';
+let pathMappings = '';
 
 const getInspectName = (element: HTMLElement) => {
   const fiber = findFiberByHostInstance(element);
@@ -74,7 +75,7 @@ const handleInspectorClick = async (e: MouseEvent) => {
   target.id = tmpId;
   window.postMessage("inspected", "*");
 
-  const deepLink = getEditorLink(openInEditorUrl, fiber._debugSource)
+  const deepLink = getEditorLink(openInEditorUrl, fiber._debugSource, pathMappings)
   if(openInEditorMethod === 'fetch'){
     fetch(deepLink);
   }else{
@@ -101,6 +102,7 @@ window.addEventListener("message", ({ data }) => {
   if (data.type === "options" && data.openInEditorUrl) {
     openInEditorUrl = data.openInEditorUrl;
     openInEditorMethod = data.openInEditorMethod;
+    pathMappings = data.pathMappings || '';
   }
 });
 

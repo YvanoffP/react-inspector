@@ -7,26 +7,32 @@ const getElements = () => {
 
   const openInEditorMethod = document.getElementById('open-in-editor-method') as HTMLSelectElement;
 
-  return {openInEditorUrl,openInEditorMethod}
+  const pathMappings = document.getElementById('path-mappings') as HTMLTextAreaElement;
+
+  return {openInEditorUrl, openInEditorMethod, pathMappings}
 }
 
 const initOptions = () => {
-
-  const { openInEditorUrl, openInEditorMethod } = getElements();
+  const { openInEditorUrl, openInEditorMethod, pathMappings } = getElements();
 
   chrome.storage.sync.get(
-    { openInEditorUrl: DEFAULT_OPEN_IN_EDITOR_URL, openInEditorMethod:'url' },
+    { openInEditorUrl: DEFAULT_OPEN_IN_EDITOR_URL, openInEditorMethod:'url', pathMappings: '' },
     (items) => {
       openInEditorUrl.value = items.openInEditorUrl;
       openInEditorMethod.value = items.openInEditorMethod;
+      pathMappings.value = items.pathMappings;
     }
   );
 };
 
 const saveOptions = (feedbackMsg: string) => {
-  const { openInEditorUrl, openInEditorMethod } = getElements();
+  const { openInEditorUrl, openInEditorMethod, pathMappings } = getElements();
 
-  chrome.storage.sync.set({ openInEditorUrl: openInEditorUrl.value, openInEditorMethod:openInEditorMethod.value }, () => {
+  chrome.storage.sync.set({
+    openInEditorUrl: openInEditorUrl.value,
+    openInEditorMethod: openInEditorMethod.value,
+    pathMappings: pathMappings.value
+  }, () => {
     const status = document.getElementById("status")!;
     status.textContent = feedbackMsg;
     setTimeout(() => {
